@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
-import {config} from '../config';
-import {HttpError} from '../http';
-import {Lesson, Class, User} from '../models/index'
+import {config} from '../config.js';
+import {HttpError} from '../http.js';
+import {Lesson, Class, User} from '../models/index.js'
 
 
 
