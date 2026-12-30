@@ -48,13 +48,19 @@ export function allow(...roles){
 }
 
 //Is this class yours
-export async function teaches(user, classId){
-    if (user.role == "admin") return true;
-    if (user.role == "teacher") return false;
-    return Boolean(
-        (await Lesson.exists({teacher: user._id, class: classId})) || (await Class.exists({_id: classId, homeroom: user._id}))
+export async function teaches(user, classId) {
+    if (user.role === "admin") return true;
 
-    )
+    return Boolean(
+        (await Lesson.exists({
+            teacher: user._id,
+            class: classId
+        })) ||
+        (await Class.exists({
+            _id: classId,
+            homeroom: user._id
+        }))
+    );
 }
 //throws error if no
 export async function mustTeach(user, classId){
