@@ -34,7 +34,7 @@ router.post("/login", slowDown, async (req, res) => {
     res.json(publicUser(user));
 })
 
-router.post('./logout', (req, res) => {
+router.post('/logout', (req, res) => {
     signOut(res);
     res.status(204).end();
 })

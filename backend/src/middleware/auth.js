@@ -16,15 +16,26 @@ export function signIn(res, user){
 export const signOut = (res) => res.clearCookie("token", cookie);
 
 //who are you?
-export async function auth(req, res, next){
+export async function auth(req, res, next) {
     let payload;
+
     try {
-        payload = jwt.verify(req.cookie.token ?? '', config.jwtSecret, {algorithms: ['HS256']})
+        payload = jwt.verify(
+            req.cookies?.token ?? '',
+            config.jwtSecret,
+            { algorithms: ['HS256'] }
+        );
     } catch (error) {
-        throw new HttpError(401, "Please Sign In");
+        throw new HttpError(401, 'Please Sign In');
     }
-    req.user = await User.findById(payload.sub).populate('class', 'name room');
-    if(!req.user) throw new HttpError(401, "Please Sign In");
+
+    req.user = await User.findById(payload.sub)
+        .populate('class', 'name room');
+
+    if (!req.user) {
+        throw new HttpError(401, 'Please Sign In');
+    }
+
     next();
 }
 
