@@ -6,6 +6,7 @@ import { router as authRoutes } from "./routes/auth.js";
 import { router as classes } from "./routes/classes.js";
 import { router as teachers } from "./routes/teachers.js";
 import { router as students } from "./routes/students.js";
+import { router as attendances } from "./routes/attendance.js";
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.use("/api", auth);
 app.use("/api/classes", classes);
 app.use("/api/teachers", teachers);
 app.use("/api/students", students);
+app.use("/api/attendances", attendances);
 
 app.use((req) => {
   throw new HttpError(404, `No route for ${req.method} ${req.path}`);
