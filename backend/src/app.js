@@ -4,6 +4,7 @@ import { errorHandler, HttpError } from "./http.js";
 import { auth } from "./middleware/auth.js";
 import { router as authRoutes } from "./routes/auth.js";
 import { router as classes } from "./routes/classes.js";
+import { router as teachers } from "./routes/teachers.js";
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api", auth);
 app.use("/api/classes", classes);
+app.use("/api/teachers", teachers);
 
 app.use((req) => {
   throw new HttpError(404, `No route for ${req.method} ${req.path}`);

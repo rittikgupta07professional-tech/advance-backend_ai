@@ -7,7 +7,7 @@ import { check, found, HttpError } from "../http.js";
 import { allow } from "../middleware/auth.js";
 import { Class, Lesson, SUBJECTS, User } from "../models/index.js";
 
-const router = Router();
+export const router = Router();
 
 // Every route in this file is accessible only to admins.
 router.use(allow("admin"));
@@ -176,4 +176,3 @@ router.delete("/:id", async (req, res) => {
   res.status(204).end();
 });
 
-export default router;
